@@ -1,0 +1,99 @@
+{
+  "name": "codescope-ai",
+  "displayName": "CodeScope AI",
+  "description": "Search deeper. Know your codebase.",
+  "version": "2.0.0",
+  "publisher": "codescope",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codescope.search",
+        "title": "Search",
+        "category": "CodeScope",
+        "icon": "$(search)",
+        "enableCommand": true
+      },
+      {
+        "command": "codescope.reindex",
+        "title": "Reindex Workspace",
+        "category": "CodeScope",
+        "icon": "$(refresh)",
+        "enableCommand": true
+      }
+    ],
+    "configuration": {
+      "title": "CodeScope AI",
+      "properties": {
+        "codescope.excludePatterns": {
+          "type": "array",
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/.vscode/**"
+          ],
+          "description": "Glob patterns for files/folders to exclude from indexing"
+        },
+        "codescope.enableSemanticSearch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable semantic search (experimental)"
+        },
+        "codescope.indexOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically index workspace on startup"
+        },
+        "codescope.maxFileSize": {
+          "type": "number",
+          "default": 10485760,
+          "description": "Maximum file size to index (in bytes, default 10MB)"
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "codescopeResults",
+          "name": "CodeScope Results",
+          "when": "codescope.hasResults"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/sql.js": "^1.4.5",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3",
+    "chokidar": "^3.5.3",
+    "glob": "^10.0.0"
+  },
+  "optionalDependencies": {
+    "tree-sitter": "^0.20.4",
+    "tree-sitter-javascript": "^0.20.1",
+    "tree-sitter-python": "^0.20.4",
+    "tree-sitter-typescript": "^0.20.3"
+  }
+}

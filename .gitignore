@@ -1,0 +1,9 @@
+out/
+node_modules/
+*.vsix
+.DS_Store
+*.log
+.codescope/
+*.db
+*.db-journal
+
